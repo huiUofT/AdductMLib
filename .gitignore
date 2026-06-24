@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Runtime outputs
+logs/
+outputs/**
+!outputs/README.md
+figures/**
+!figures/README.md
+
+# Large data and model artifacts are allowed so they can be published through
+# Git LFS. Keep temporary or derived artifacts under outputs/ or logs/.
+*.tmp
+
+# Notebooks and local UI state
+.ipynb_checkpoints/
+*.log
+events.out.tfevents.*
+
+# OS/editor
+.DS_Store
+*.swp
