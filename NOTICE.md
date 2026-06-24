@@ -1,9 +1,11 @@
 # Notice
 
-This repository contains reproducibility code for LC-MS adduct and retention-time prediction experiments built on the GNEprop model.
+AdductMLib contains code, data, checkpoints, and documentation for LC-MS adduct
+and retention-time prediction experiments built on GNEprop.
 
-The code under `external/gneprop/` is adapted from the GNEprop codebase developed by the original GNEprop authors. The original GNEprop license is included at `THIRD_PARTY_LICENSES/GNEprop_LICENSE`.
+The GNEprop-derived code under `external/gneprop/` is adapted from the original
+GNEprop codebase and remains covered by the license in
+`THIRD_PARTY_LICENSES/GNEprop_LICENSE`.
 
-Our additions in this repository are the adduct-specific data preparation, fine-tuning wrappers, prediction/evaluation scripts, configuration files, and reproducibility documentation.
-
-Please cite both the original GNEprop work and our associated manuscript when using this repository.
+Please cite the associated paper when using this repository:
+https://doi.org/10.26434/chemrxiv.10001689/v1

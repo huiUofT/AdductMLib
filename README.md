@@ -2,18 +2,8 @@
 
 AdductMLib provides reproducibility code for fine-tuning GNEprop on LC-MS adduct and retention-time prediction tasks.
 
-This repository is not a new molecular GNN framework. It adapts the existing GNEprop model to adduct-related regression tasks, including logNAH prediction and retention-time prediction.
-
-## Attribution
-
-The GNEprop model architecture and core training code are adapted from the original GNEprop repository. The adapted code is kept under `external/gneprop/`, and the original license is included in `THIRD_PARTY_LICENSES/GNEprop_LICENSE`.
-
-Our contributions are:
-
-- LC-MS adduct data preparation workflows.
-- Fine-tuning scripts for logNAH and retention-time regression.
-- Full-library prediction and reusable fine-tuned checkpoints.
-- Reproducibility organization for article figures and tables.
+This repository is not a new molecular GNN framework. It packages the data,
+checkpoints, and scripts needed to reproduce the AdductMLib experiments.
 
 ## Repository Layout
 
@@ -33,7 +23,8 @@ REPRODUCIBILITY.md         End-to-end commands for regenerating release artifact
 
 AdductMLib code and documentation are released under the Apache License 2.0; see `LICENSE`.
 The adapted GNEprop code under `external/gneprop/` remains covered by the original GNEprop
-Apache License notice in `THIRD_PARTY_LICENSES/GNEprop_LICENSE`.
+Apache License notice in `THIRD_PARTY_LICENSES/GNEprop_LICENSE`. See `NOTICE.md` for the
+short attribution and citation notice.
 
 ## Setup
 
@@ -52,13 +43,7 @@ python -m pip install git+https://github.com/learnables/learn2learn
 
 ## Data And Checkpoints
 
-For complete reproduction, the release should include three artifact types:
-
-1. The original data used for fine-tuning and evaluation.
-2. The original GNEprop self-supervised checkpoint used to initialize our models.
-3. Our fine-tuned AdductMLib checkpoints, which can be used for prediction or further fine-tuning.
-
-Because these files are larger than normal GitHub limits, this repository is configured for Git LFS. Before adding data or checkpoints, run:
+Data and checkpoints are tracked with Git LFS. Before cloning or adding release artifacts, run:
 
 ```bash
 git lfs install
@@ -73,7 +58,7 @@ checkpoints/adductmlib_lognah/epoch=28-step=8584.ckpt
 checkpoints/adductmlib_rt/epoch=22-step=6808.ckpt
 ```
 
-The raw full-library CSV should contain at least:
+The released full-library raw table contains:
 
 ```text
 SMILES, mz(pos), rt (min),
@@ -84,12 +69,7 @@ SMILES, mz(pos), rt (min),
 `scripts/prepare_adduct_features.py` converts this raw table into the GNEprop-ready master
 table with `Activity` as the logNAH target and the auxiliary adduct-ratio features.
 
-Detailed column definitions, data types, and model input requirements are provided in `DATA_SCHEMA.md`.
-
-If the GitHub LFS quota is not sufficient, upload the artifacts to Zenodo, Figshare, or a GitHub Release, then keep the same directory layout in the downloaded archive. For article publication, Zenodo is usually best because it gives a DOI.
-
-The released checkpoint files may contain nonfunctional training metadata such as original log
-directories saved by PyTorch Lightning. These paths are not needed to load or use the models.
+Detailed column definitions, data types, and model input requirements are in `DATA_SCHEMA.md`.
 
 ## Using Our Fine-Tuned Checkpoints
 
@@ -126,11 +106,9 @@ checkpoints/adductmlib_lognah/epoch=28-step=8584.ckpt
 checkpoints/adductmlib_rt/epoch=22-step=6808.ckpt
 ```
 
-They were not selected from a 20-fold ensemble. They come from the single-fold RT/logNAH reproduction workflow, where GNEprop's `ModelCheckpoint` callback monitors `val_mae` and saves the best validation checkpoint for that run.
-
-Older exploratory experiments in the working directory used 20 scaffold folds to estimate performance stability. Those 20-fold runs produce one best checkpoint per fold and should be reported as aggregate metrics, not as a single selected model. For a public reusable model, this repository releases one logNAH checkpoint and one RT checkpoint from the single-fold workflow.
-
-If you want to reproduce the old 20-fold evaluation instead, run GNEprop with `--parallel_folds 20`; in that setting, keep all fold checkpoints or report the aggregated metrics across folds.
+They come from the single-fold RT/logNAH reproduction workflow, where GNEprop's
+`ModelCheckpoint` callback monitors `val_mae` and saves the best validation checkpoint for
+that run.
 
 To inspect the metadata and best-validation score stored in a checkpoint:
 
@@ -284,9 +262,9 @@ mkdir -p outputs/transfer_test/slurm
 sbatch scripts/submit_transfer_lognah_array.sbatch
 ```
 
-## Notes For Readers
+## Notes
 
-- Full Adduct460k training requires a CUDA GPU.
+- Full training requires a CUDA GPU.
 - The scripts use Murcko scaffold splitting to avoid close analog leakage between train/validation/test.
 - Targets are standardized during GNEprop training via `--output_preprocess standard`; predictions are exported on the original scale.
 - `external/gneprop/` is kept close to the original implementation for transparency.
@@ -294,4 +272,7 @@ sbatch scripts/submit_transfer_lognah_array.sbatch
 
 ## Citation
 
-Please cite the original GNEprop work for the model and cite our associated manuscript for the adduct and retention-time fine-tuning workflow.
+Please cite the original GNEprop work for the model and our paper for the adduct and
+retention-time fine-tuning workflow:
+
+https://doi.org/10.26434/chemrxiv.10001689/v1
